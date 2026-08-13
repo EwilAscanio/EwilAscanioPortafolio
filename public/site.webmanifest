@@ -1,0 +1,17 @@
+{
+  "name": "Ewil Ascanio - Portafolio",
+  "short_name": "Ewil Ascanio",
+  "description": "Portafolio de Ewil Ascanio, desarrollador web full stack especializado en React, Next.js, Node.js, PostgreSQL e Inteligencia Artificial.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
