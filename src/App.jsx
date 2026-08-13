@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronUp } from 'lucide-react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
@@ -138,6 +139,8 @@ export default function App() {
       </div>
       </>
       )}
+
+      <SpeedInsights />
     </>
   );
 }
