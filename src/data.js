@@ -87,11 +87,32 @@ export const TECH_STACK = [
     description: "Arquitectura híbrida optimizada con Server Components, routing dinámico de alto nivel e hidratación ultraveloz."
   },
   {
-    name: "TypeScript",
+    name: "React Native",
+    category: "frontend",
+    level: 85,
+    iconName: "Smartphone",
+    description: "Aplicaciones móviles multiplataforma (iOS/Android) con componentes nativos, animaciones fluidas y rendimiento de alto nivel."
+  },
+  {
+    name: "JavaScript",
+    category: "frontend",
+    level: 95,
+    iconName: "Braces",
+    description: "Dominio profundo del lenguaje: asincronía, closures, eventos y patrones modernos ES6+ para apps web e interfaces interactivas."
+  },
+  {
+    name: "CSS",
     category: "frontend",
     level: 92,
-    iconName: "ShieldCheck",
-    description: "Tipado estricto en toda la pila para garantizar estabilidad, legibilidad sobresaliente y prevención de fallos críticos en producción."
+    iconName: "Brush",
+    description: "Estilos avanzados con variables, grid, flexbox y animaciones para interfaces adaptativas, pulidas y de alto rendimiento."
+  },
+  {
+    name: "HTML",
+    category: "frontend",
+    level: 94,
+    iconName: "FileCode",
+    description: "Estructuras semánticas accesibles y optimizadas para SEO técnico, con marcado limpio y renderizado veloz."
   },
   {
     name: "Tailwind CSS",
@@ -106,13 +127,6 @@ export const TECH_STACK = [
     level: 88,
     iconName: "Server",
     description: "Construcción de APIs REST y WebSocket extremadamente escalables y sin bloqueo de procesos usando arquitecturas modulares."
-  },
-  {
-    name: "Express.js",
-    category: "backend",
-    level: 90,
-    iconName: "Tv",
-    description: "Ruteadores robustos, middlewares de seguridad, compresión GZIP y orquestación óptima de peticiones server-side."
   },
   {
     name: "PostgreSQL",
@@ -134,13 +148,6 @@ export const TECH_STACK = [
     level: 90,
     iconName: "Github",
     description: "Flujos de trabajo robustos (GitFlow), despliegues automatizados mediante CI/CD y control meticuloso de versiones."
-  },
-  {
-    name: "Docker",
-    category: "tools",
-    level: 78,
-    iconName: "Boxes",
-    description: "Contenerización de aplicaciones para asegurar reproducibilidad absoluta entre entornos de desarrollo, staging y producción."
   },
   {
     name: "Vite",
