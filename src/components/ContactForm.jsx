@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, CheckCircle, AlertTriangle, MessageSquare, Mail, Flame, GitFork, ExternalLink, ArrowRight, Loader2 } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+
+  const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
   const validate = () => {
     const tempErrors = {};
@@ -16,6 +21,10 @@ export default function ContactForm() {
       tempErrors.email = 'El correo electrónico es requerido.';
     } else if (!emailPattern.test(formData.email)) {
       tempErrors.email = 'El correo electrónico no es válido.';
+    }
+
+    if (formData.phone.trim() && formData.phone.trim().length < 7) {
+      tempErrors.phone = 'El teléfono es muy corto.';
     }
 
     if (!formData.message.trim()) {
@@ -34,26 +43,35 @@ export default function ContactForm() {
 
     setStatus('loading');
 
-    setTimeout(() => {
-      if (Math.random() < 0.98) {
+    const templateParams = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      to_name: 'Ewil Ascanio',
+    };
+
+    emailjs.send(serviceID, templateID, templateParams, publicKey)
+      .then(() => {
         setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      })
+      .catch((error) => {
+        console.error('Error al enviar email:', error);
         setStatus('error');
-      }
-    }, 1800);
+      });
   };
 
   const socialLinks = [
     {
       name: 'GitHub',
-      url: 'https://github.com',
+      url: 'https://github.com/EwilAscanio',
       icon: <GitFork size={18} />,
       color: 'hover:text-white hover:bg-white/5 hover:border-white/20',
     },
     {
       name: 'LinkedIn',
-      url: 'https://linkedin.com',
+      url: 'https://www.linkedin.com/in/ewilascanio/',
       icon: <ExternalLink size={18} />,
       color: 'hover:text-blue-400 hover:bg-blue-500/5 hover:border-blue-500/20',
     },
@@ -126,7 +144,7 @@ export default function ContactForm() {
                     </div>
                     <div>
                       <p className="text-[10px] font-mono text-gray-500 uppercase font-bold">WhatsApp Directo</p>
-                      <a href="https://wa.me/580000000000?text=Hola%20Ewil,%20vi%20tu%20portafolio..." target="_blank" rel="noopener noreferrer" className="text-white text-sm hover:text-green-400 transition-colors font-mono">
+                      <a href="https://wa.me/584145942817?text=Hola%20Ewil,%20vi%20tu%20portafolio..." target="_blank" rel="noopener noreferrer" className="text-white text-sm hover:text-green-400 transition-colors font-mono">
                         Mensaje instantáneo
                       </a>
                     </div>
@@ -214,7 +232,7 @@ export default function ContactForm() {
                         Reintentar Formulario
                       </button>
                       <a
-                        href="https://wa.me/580000000000?text=Hola%20Ewil..."
+                        href="https://wa.me/584145942817?text=Hola%20Ewil..."
                         className="px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-xl text-xs font-mono font-bold transition-all"
                       >
                         Ir a WhatsApp
@@ -282,6 +300,29 @@ export default function ContactForm() {
                         }`}
                       />
                       {errors.email && <span className="text-[10px] text-red-400 font-mono pl-1">{errors.email}</span>}
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-mono font-semibold text-gray-400 uppercase tracking-widest pl-1">
+                        Teléfono (opcional)
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (errors.phone) setErrors({ ...errors, phone: '' });
+                        }}
+                        placeholder="ej. +58 414 594 2817"
+                        disabled={status === 'loading'}
+                        className={`w-full px-4 py-3 bg-[#050505] border text-white text-sm rounded-xl focus:outline-none focus:ring-1 transition-all ${
+                          errors.phone 
+                            ? 'border-red-500/50 focus:ring-red-500/50' 
+                            : 'border-white/10 focus:border-orange-500/50 focus:ring-orange-500/50'
+                        }`}
+                      />
+                      {errors.phone && <span className="text-[10px] text-red-400 font-mono pl-1">{errors.phone}</span>}
                     </div>
 
                     <div className="space-y-1">
