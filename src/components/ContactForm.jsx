@@ -48,7 +48,7 @@ export default function ContactForm() {
       email: formData.email,
       phone: formData.phone,
       message: formData.message,
-      to_name: 'Ewil Ascanio',
+      to_name: 'ewilascanio.com',
     };
 
     emailjs.send(serviceID, templateID, templateParams, publicKey)
@@ -176,7 +176,7 @@ export default function ContactForm() {
                 <span className="absolute inset-0 w-full h-full rounded-full bg-green-400 animate-ping opacity-75" />
               </span>
               <p className="text-[12px] text-green-400 font-mono">
-                DISPONIBLE PARA NUEVOS PROYECTOS / DISPATCH STATUS: GLOBAL REMOTO
+                DISPONIBLE PARA NUEVOS PROYECTOS 
               </p>
             </div>
           </div>
