@@ -12,6 +12,7 @@ import TechStack from './components/TechStack';
 import AboutMe from './components/AboutMe';
 import ContactForm from './components/ContactForm';
 import Hero from './components/Hero';
+import useSectionTracking, { trackEvent } from './hooks/useSectionTracking';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -23,6 +24,8 @@ export default function App() {
 
   const [brandText, setBrandText] = useState("EWIL ASCANIO");
   const originalBrand = "EWIL ASCANIO";
+
+  useSectionTracking(!isLoading);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,6 +71,7 @@ export default function App() {
 
   const smoothScrollTo = (id) => {
     setMobileMenuOpen(false);
+    trackEvent('nav_click', { section: id });
     const element = document.getElementById(id);
     if (element) {
       const navbarOffset = 80;
